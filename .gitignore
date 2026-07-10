@@ -1,0 +1,27 @@
+# Arquivos de Sistema
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+# Ambientes locais / Segredos
+.env
+.env.local
+config.local.php
+
+# IDEs (VS Code, PhpStorm, etc.)
+.vscode/
+.idea/
+.project
+.settings/
+.agents/
+
+# Arquivos temporários, backups e logs
+*.bak
+*.tmp
+*.log
+index.php.manutencao
+
+# Scripts utilitários de patch/migração local
+patch_remaining_modules.py
+patch_reports_fixed.py
