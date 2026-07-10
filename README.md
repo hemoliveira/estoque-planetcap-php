@@ -1,54 +1,54 @@
-# Controle de Estoque
+# Inventory Control System
 
-Sistema web de controle de estoque para redes de lojas, desenvolvido em PHP procedural + MySQL, com interface construída em ExtJS.
+Web-based inventory control system for retail store chains, built with procedural PHP + MySQL, with an ExtJS frontend.
 
-> Projeto mantido para fins de histórico e portfólio. Parte do código é legado e reflete decisões de um sistema em produção, não um projeto greenfield.
+> **Archived.** This project was originally developed about 15 years ago and was in active production use until recently. It has since been migrated to a modern codebase (Node.js/Express, Neon serverless Postgres, deployed on Vercel), kept in a private repository. This repository is kept for history and portfolio purposes only; part of the code is legacy and reflects decisions from a real production system, not a greenfield project.
 
-## Funcionalidades
+## Features
 
-- **Login e perfis de acesso**: `LOJA`, `GERENTE`, `SUPERVISOR`, `ADMINISTRADOR`, cada um com um conjunto diferente de módulos visíveis.
-- **Operação de loja**: movimento diário, troca de produtos, baixa de produtos danificados.
-- **Gestão (Gerente)**: entrada de produtos, transferência entre lojas, contagem de estoque.
-- **Supervisão**: cadastro de fornecedores, categorias e produtos; relatórios de movimentos, entradas, transferências, contagens e danificados.
-- **Administração**: relatórios de resumo mensal (geral e por loja), relatório de cartões de crédito/débito, cadastro de usuários e histórico de acessos.
+- **Login and access profiles**: `LOJA` (store), `GERENTE` (manager), `SUPERVISOR`, `ADMINISTRADOR`, each with a different set of visible modules.
+- **Store operations**: daily stock movement, product exchanges, write-off of damaged products.
+- **Management (Manager)**: product intake, transfers between stores, stock counts.
+- **Supervision**: supplier, category and product registration; reports on movements, intakes, transfers, counts and damaged goods.
+- **Administration**: monthly summary reports (overall and per store), credit/debit card reports, user management and access history.
 
 ## Stack
 
-- **Backend**: PHP + MySQLi (queries diretas, sem framework/ORM)
-- **Frontend**: ExtJS (biblioteca de terceiros incluída em `js/` e `resources/`)
-- **Banco de dados**: MySQL/MariaDB — estrutura em [`db_schema.sql`](./db_schema.sql), triggers em [`triggers/`](./triggers)
+- **Backend**: PHP + MySQLi (direct queries, no framework/ORM)
+- **Frontend**: ExtJS (third-party library included under `js/` and `resources/`)
+- **Database**: MySQL/MariaDB — schema in [`db_schema.sql`](./db_schema.sql), triggers in [`triggers/`](./triggers)
 
-## Estrutura do projeto
+## Project structure
 
-Cada módulo de domínio (`produto`, `categoria`, `fornecedor`, `movimento`, `entrada`, `transferencia`, `contagem`, `danificado`, `troca`, `usuario`, `relatorio`...) é uma pasta própria, geralmente com `list.php`, `new.php`, `edit.php` e `delete.php`.
+Each domain module (`produto`, `categoria`, `fornecedor`, `movimento`, `entrada`, `transferencia`, `contagem`, `danificado`, `troca`, `usuario`, `relatorio`...) is its own folder, usually with `list.php`, `new.php`, `edit.php` and `delete.php`.
 
 ```
-config.php        # conexão com o banco (edite com suas credenciais locais)
-cabecalho.php      # cabeçalho comum + checagem de sessão
+config.php        # database connection (edit with your local credentials)
+cabecalho.php      # shared header + session check
 login.php / login-process.php / logout.php
-index.php          # menu principal, filtrado por perfil
-db_schema.sql       # estrutura completa do banco
-triggers/           # triggers SQL usadas pelo schema
-include/            # helpers PHP compartilhados (categorias, fornecedores, lojas...)
-js/, resources/     # biblioteca ExtJS de terceiros + assets
+index.php          # main menu, filtered by profile
+db_schema.sql       # full database schema
+triggers/           # SQL triggers used by the schema
+include/            # shared PHP helpers (categories, suppliers, stores...)
+js/, resources/     # third-party ExtJS library + assets
 ```
 
-## Como rodar localmente
+## Running locally
 
-1. Suba um MySQL/MariaDB local e importe `db_schema.sql` (e os scripts de `triggers/`).
-2. Copie `config.php` e ajuste `$dbserver`, `$username`, `$password` e `$dbname` para o seu ambiente local (**não** commite credenciais reais).
-3. Sirva a pasta com PHP embutido, por exemplo:
+1. Spin up a local MySQL/MariaDB instance and import `db_schema.sql` (plus the scripts in `triggers/`).
+2. Copy `config.php` and adjust `$dbserver`, `$username`, `$password` and `$dbname` for your local environment (**do not** commit real credentials).
+3. Serve the folder with PHP's built-in server, e.g.:
    ```
    php -S localhost:8000
    ```
-4. Crie um usuário `ADMINISTRADOR` diretamente no banco (senha vai como hash — veja abaixo) e acesse `login.php`.
+4. Create an `ADMINISTRADOR` user directly in the database (the password is stored as a hash — see below) and access `login.php`.
 
-## Notas de segurança
+## Security notes
 
-- Autenticação usa `password_hash()` / `password_verify()`. Senhas antigas em texto puro (se restarem de uma base legada) são migradas automaticamente para hash no primeiro login bem-sucedido.
-- Consultas SQL são majoritariamente concatenadas com `mysqli_real_escape_string()` em vez de prepared statements — funcional, mas é uma dívida técnica conhecida do projeto original.
-- Este é um sistema interno (não exposto publicamente), então validações de borda são mais permissivas do que o ideal para uma aplicação pública.
+- Authentication uses `password_hash()` / `password_verify()`. Legacy plaintext passwords (if any remain from an older dataset) are automatically migrated to a hash on the first successful login.
+- SQL queries are mostly built via string concatenation with `mysqli_real_escape_string()` instead of prepared statements — functional, but a known piece of technical debt from the original project.
+- This is an internal system (not publicly exposed), so edge-case validation is more permissive than would be ideal for a public-facing application.
 
-## Licença
+## License
 
-Distribuído sob a licença MIT — veja [LICENSE](./LICENSE).
+Distributed under the MIT License — see [LICENSE](./LICENSE).
